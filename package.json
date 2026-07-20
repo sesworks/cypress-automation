@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "main": "index.js",
 "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
     "clean:reports": "rm -rf cypress/reports || rmdir /s /q cypress\\reports || true",
     "pretest": "npm run clean:reports",
+    "cypress:open": "cypress open",
     "cypress:run": "cypress run",
     "posttest": "npx mochawesome-merge cypress/reports/*.json > cypress/reports/combined-report.json && npx marg cypress/reports/combined-report.json -o cypress/reports/html",
-    "test:report": "npm run cypress:run || npm run posttest"
+    "test:report": "npm run cypress:run || npm run posttest",
+    "format": "prettier --write \"cypress/**/*.ts\""
   },
   "keywords": [],
   "author": "",
