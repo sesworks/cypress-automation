@@ -1,0 +1,16 @@
+stages:
+  - test
+
+cypress-e2e-tests:
+  stage: test
+  image: cypress/base:20.11.1
+  script:
+    # 1. Install production and dev dependencies
+    - npm ci
+    # 2. Run Cypress tests headlessly
+    - npm run cypress:run
+  artifacts:
+    when: always
+    paths:
+      - cypress/screenshots
+    expire_in: 7 days
